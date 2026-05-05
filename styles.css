@@ -34,6 +34,7 @@ body{
     flex-direction: row-reverse;
     align-items: center;
 }
+
 .buttons{
     display: flex;
     flex-direction: column;
@@ -52,7 +53,7 @@ body{
     opacity: 1;
     transition: opacity 0.3s ease;
 }
-.operator, .clear{
+.operator, .clear, .equals{
     background-color:rgba(0, 212, 255, 1);
 }
 .buttons div button:hover{
