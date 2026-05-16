@@ -29,6 +29,8 @@ function equals() {
   numsToOperate = [result];
 
   shouldClearDisplay = true;
+
+  justCalculated = true;
 }
 function setOperation(operationName) {
   if (numsToOperate.length === 0) {
@@ -38,8 +40,17 @@ function setOperation(operationName) {
   }
 
   operation = operationName;
-
+  isDotBtnClicked = false;
   shouldClearDisplay = true;
+}
+function buttonPress(btn) {
+  if (digits.textContent === "0" || shouldClearDisplay) {
+    digits.textContent = "";
+    shouldClearDisplay = false;
+  }
+  if (digits.textContent.length <= 7) {
+    digits.textContent += btn.textContent;
+  }
 }
 
 let digits = document.querySelector(".digits");
@@ -49,28 +60,25 @@ const minusBtn = document.querySelector(".minus");
 const multiplyBtn = document.querySelector(".multiply");
 const divisionBtn = document.querySelector(".divide");
 const moduloBtn = document.querySelector(".modulo");
+const dotOperatorBtn = document.querySelector(".dot");
 const clearBtn = document.querySelector(".clear");
 const equalsBtn = document.querySelector(".equals");
-const operationsPara = document.querySelector(".operations");
 let operation = "";
 let shouldClearDisplay = false;
-
+let isDotBtnClicked = false;
 let numsToOperate = [];
 
 for (let btn of numBtns) {
   btn.addEventListener("click", () => {
-    if (digits.textContent === "0" || shouldClearDisplay) {
-      digits.textContent = "";
-      shouldClearDisplay = false;
-    }
-
-    if (digits.textContent.length <= 7) {
-      digits.textContent += btn.textContent;
+    buttonPress(btn);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === btn.textContent) {
+      buttonPress(btn);
+      btn.mouseOver();
     }
   });
 }
-
-let operatorBtns = document.querySelectorAll(".operator");
 
 clearBtn.addEventListener("click", () => {
   digits.textContent = "0";
@@ -98,6 +106,12 @@ divisionBtn.addEventListener("click", () => {
 });
 moduloBtn.addEventListener("click", () => {
   setOperation("%");
+});
+dotOperatorBtn.addEventListener("click", () => {
+  if (!isDotBtnClicked) {
+    digits.textContent += ".";
+    isDotBtnClicked = true;
+  }
 });
 
 equalsBtn.addEventListener("click", equals);
