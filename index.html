@@ -1,51 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
     <title>Calculator</title>
-</head>
-<body>
+  </head>
+  <body>
     <div class="calculator">
-        <div class="display-screen">
-            <p class="operations">0</p>
-            <p class="digits"><span class="initial">0</span></p>
+      <div class="display-screen">
+        <p class="digits"><span class="initial">0</span></p>
+      </div>
+      <div class="buttons">
+        <div class="first-row">
+          <button class="clear">AC</button>
+          <button class="operator modulo">% (modulo)</button>
+          <button class="operator divide">/</button>
+          <button class="operator dot">.</button>
         </div>
-        <div class="buttons">
-            <div class="first-row">
-                <button class="clear">AC</button>
-                <button class="operator modulo">%</button>
-                <button class="operator divide">/</button>
-                <button class="operator dot">.</button>
-                
-            </div>
-            <div class="second-row">
-                <button class="number seven">7</button>
-                <button class="number eight">8</button>
-                <button class="number nine">9</button>
-                <button class="operator multiply">*</button>
-            </div>
-            <div class="third-row">
-                <button class="number four">4</button>
-                <button class="number five">5</button>
-                <button class="number six">6</button>
-                <button class="operator minus">-</button>
-            </div>
-           <div class="fourth-row">
-                <button class="number one">1</button>
-                <button class="number two">2</button>
-                <button class="number three">3</button>
-                <button class="operator plus">+</button>
-              
-           </div>  
-            <div class="fifth-row">
-                <button class="equals">=</button>
-                <button class="number zero">0</button>
-            </div>
+        <div class="second-row">
+          <button class="number seven">7</button>
+          <button class="number eight">8</button>
+          <button class="number nine">9</button>
+          <button class="operator multiply">*</button>
         </div>
+        <div class="third-row">
+          <button class="number four">4</button>
+          <button class="number five">5</button>
+          <button class="number six">6</button>
+          <button class="operator minus">-</button>
+        </div>
+        <div class="fourth-row">
+          <button class="number one">1</button>
+          <button class="number two">2</button>
+          <button class="number three">3</button>
+          <button class="operator plus">+</button>
+        </div>
+        <div class="fifth-row">
+          <button class="equals">=</button>
+          <button class="number zero">0</button>
+        </div>
+      </div>
     </div>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
