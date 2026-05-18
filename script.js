@@ -54,7 +54,8 @@ function buttonPress(btn) {
 }
 
 let digits = document.querySelector(".digits");
-let numBtns = document.querySelectorAll(".number");
+const numBtns = document.querySelectorAll(".number");
+const operatorBtns = document.querySelectorAll(".operator");
 const addBtn = document.querySelector(".plus");
 const minusBtn = document.querySelector(".minus");
 const multiplyBtn = document.querySelector(".multiply");
@@ -75,7 +76,26 @@ for (let btn of numBtns) {
   document.addEventListener("keydown", (event) => {
     if (event.key === btn.textContent) {
       buttonPress(btn);
-      btn.mouseOver();
+      btn.style.opacity = 0.1;
+    }
+  });
+  document.addEventListener("keyup", (event) => {
+    if (event.key === btn.textContent) {
+      btn.style.opacity = 1;
+    }
+  });
+  //Two event listeners above simulate hover effect
+}
+for (let btn of operatorBtns) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === btn.textContent) {
+      btn.style.opacity = 0.1;
+      btn.click();
+    }
+  });
+  document.addEventListener("keyup", (event) => {
+    if (event.key === btn.textContent) {
+      btn.style.opacity = 1;
     }
   });
 }
@@ -115,3 +135,8 @@ dotOperatorBtn.addEventListener("click", () => {
 });
 
 equalsBtn.addEventListener("click", equals);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    equalsBtn.click();
+  }
+});
