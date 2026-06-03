@@ -1,0 +1,27 @@
+{
+  "name": "calculator",
+  "version": "1.0.0",
+  "description": "Calculator project for the Odin Project Course",
+  "main": "script.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrunoMilosevic/calculator.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BrunoMilosevic/calculator/issues"
+  },
+  "homepage": "https://github.com/BrunoMilosevic/calculator#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
+  }
+}
